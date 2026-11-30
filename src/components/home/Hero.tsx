@@ -20,6 +20,27 @@ export function Hero() {
             O crédito certo, <span className="text-gold-400">com confiança</span> e sem complicações.
           </h1>
 
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div className="flex items-center gap-1">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="h-4 w-4 fill-gold-400 text-gold-400" />
+              ))}
+            </div>
+            <span className="text-sm font-semibold text-white">5,0</span>
+            <span className="text-sm text-navy-300">no Google · 9 avaliações</span>
+          </div>
+
+          <div className="mt-3 grid max-w-lg gap-2 sm:grid-cols-2">
+            <blockquote className="rounded-xl border border-white/10 bg-white/5 p-3 text-xs leading-relaxed text-navy-200">
+              &ldquo;Equipa atenciosa e muito prestável. Recomendo 100%.&rdquo;
+              <footer className="mt-1.5 text-[11px] text-navy-400">— Andreia Mourato</footer>
+            </blockquote>
+            <blockquote className="rounded-xl border border-white/10 bg-white/5 p-3 text-xs leading-relaxed text-navy-200">
+              &ldquo;Ajudam em todo o processo do início ao fim, comparam em todos os bancos.&rdquo;
+              <footer className="mt-1.5 text-[11px] text-navy-400">— Filipa Aldrabinha</footer>
+            </blockquote>
+          </div>
+
           <p className="mt-5 max-w-lg text-balance text-lg text-navy-300">
             A C&amp;Q Finanças &amp; Soluções, em Elvas, negoceia com várias instituições financeiras para encontrar
             as melhores condições de crédito habitação e crédito pessoal em todo o Alentejo — com acompanhamento
@@ -34,15 +55,6 @@ export function Hero() {
               <MessageCircle className="h-5 w-5" />
               Falar no WhatsApp
             </Button>
-          </div>
-
-          <div className="mt-10 flex items-center gap-6 text-navy-300">
-            <div className="flex items-center gap-1.5">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-gold-400 text-gold-400" />
-              ))}
-            </div>
-            <p className="text-sm">Avaliado em excelência por centenas de clientes</p>
           </div>
         </div>
 

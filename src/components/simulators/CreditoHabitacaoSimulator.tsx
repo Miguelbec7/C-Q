@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { NumberField, SelectField, ResultStat, HelpTooltip } from "@/components/simulators/SimulatorShell";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { LeadForm } from "@/components/forms/LeadForm";
 import { formatCurrency, formatPercent } from "@/lib/utils";
 import {
   resolverCenarioCompra,
@@ -273,6 +274,18 @@ export function CreditoHabitacaoSimulator() {
           </Card>
         )}
       </div>
+
+      {result && (
+        <Card className="lg:col-span-5">
+          <h2 className="text-lg font-semibold text-navy-950">Quer que a nossa equipa lhe ligue ainda hoje?</h2>
+          <p className="mt-1 text-sm text-navy-500">
+            Deixe o seu contacto e falamos consigo no mesmo dia para avançar com a simulação real do seu crédito habitação.
+          </p>
+          <div className="mt-5 max-w-2xl">
+            <LeadForm source="simulador-credito-habitacao" defaultService="Crédito Habitação" compact />
+          </div>
+        </Card>
+      )}
     </div>
   );
 }
