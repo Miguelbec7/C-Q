@@ -22,10 +22,12 @@ export function InformacaoPreviaOficial({
   title,
   fields,
   commissionTable,
+  footerNotes,
 }: {
   title: string;
   fields: InfoField[];
   commissionTable?: { lender: string }[];
+  footerNotes?: React.ReactNode[];
 }) {
   return (
     <div className="not-prose rounded-2xl border border-gold-200 bg-gold-50/40 p-5 sm:p-7">
@@ -69,6 +71,14 @@ export function InformacaoPreviaOficial({
             </table>
           </div>
         </div>
+      )}
+
+      {footerNotes && (
+        <ul className="mt-4 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-navy-500">
+          {footerNotes.map((note, i) => (
+            <li key={i}>{note}</li>
+          ))}
+        </ul>
       )}
     </div>
   );

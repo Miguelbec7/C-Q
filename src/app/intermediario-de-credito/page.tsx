@@ -191,6 +191,23 @@ export default function IntermediarioDeCreditoPage() {
       <Container className="max-w-3xl py-14 sm:py-20">
         <h1 className="text-3xl font-bold text-navy-950">Intermediário de Crédito</h1>
 
+        <p className="prose prose-navy mt-5 max-w-none leading-relaxed text-navy-600">
+          Poderá consultar abaixo e{" "}
+          <a href={CONSUMIDORES_PDF_PATH} target="_blank" rel="noopener noreferrer" className="font-medium text-gold-700 hover:underline">
+            aqui
+          </a>{" "}
+          todas as informações sobre o Intermediário de Crédito. Estas informações podem também ser
+          consultadas em{" "}
+          <a href={siteConfig.banking.bdpUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-gold-700 hover:underline">
+            {siteConfig.banking.bdpUrl}
+          </a>
+          .
+        </p>
+        <p className="prose prose-navy mt-2 max-w-none leading-relaxed text-navy-600">
+          A {siteConfig.name}, Lda, Intermediário de Crédito Vinculado, com o registo{" "}
+          {siteConfig.banking.bdpRegistration}, autorizado pelo Banco de Portugal.
+        </p>
+
         <div className="mt-8">
           <InformacaoPreviaOficial
             title="Informação Prévia à Prestação de Serviços de Intermediário de Crédito"
@@ -203,6 +220,23 @@ export default function IntermediarioDeCreditoPage() {
           <InformacaoPreviaOficial
             title="Informação aos Consumidores Relativa à Atividade de Intermediário de Crédito"
             fields={informacaoConsumidoresFields}
+            footerNotes={[
+              <>
+                O registo do intermediário de crédito pode ser consultado no Portal do Cliente Bancário em{" "}
+                <a
+                  href="https://clientebancario.bportugal.pt/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-gold-700 hover:underline"
+                >
+                  clientebancario.bportugal.pt
+                </a>
+                .
+              </>,
+              "É proibido ao intermediário de crédito receber ou entregar quaisquer valores relacionados com a formação, a execução e o cumprimento antecipado dos contratos de crédito, nos termos do artigo 46.º do regime jurídico dos intermediários de crédito, aprovado pelo Decreto-Lei n.º 81-C/2017, de 7 de julho.",
+              "O intermediário de crédito atua sob nome e responsabilidade dos mutuantes com quem mantém vínculo.",
+              "A atividade de intermediação de crédito está sujeita à supervisão do Banco de Portugal.",
+            ]}
           />
           <div className="mt-4">
             <Button href={CONSUMIDORES_PDF_PATH} external variant="outline" size="sm">
@@ -216,18 +250,9 @@ export default function IntermediarioDeCreditoPage() {
           <section>
             <h2 className="text-xl font-semibold text-navy-950">Identificação do Intermediário</h2>
             <p className="mt-2 leading-relaxed">
-              Denominação do intermediário de crédito: &ldquo;{siteConfig.name}&rdquo;, marca registada
-              propriedade da {siteConfig.name}, Lda. (doravante, &ldquo;{siteConfig.name}&rdquo;).
-            </p>
-            <p className="mt-2 leading-relaxed">
-              Sede: {siteConfig.contact.address.street}, {siteConfig.contact.address.postalCode}{" "}
-              {siteConfig.contact.address.city}
-              <br />
               NIPC: {siteConfig.banking.nipc}
               <br />
-              Telefone: {siteConfig.contact.phoneDisplay} (dias úteis, das 09h00 às 18h00)
-              <br />
-              E-mail: {siteConfig.contact.email}
+              Horário de atendimento: dias úteis, das 09h00 às 18h00.
             </p>
           </section>
 
@@ -254,50 +279,8 @@ export default function IntermediarioDeCreditoPage() {
           <section>
             <h2 className="text-xl font-semibold text-navy-950">Natureza da Atividade</h2>
             <p className="mt-2 leading-relaxed">
-              A {siteConfig.name} exerce a sua atividade como intermediário de crédito vinculado sem
-              exclusividade.
-            </p>
-            <p className="mt-2 leading-relaxed">
               A {siteConfig.name} não concede crédito, exercendo a sua atividade como mero intermediário
               de crédito vinculado nos termos dispostos na lei.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-navy-950">Entidades Mutuantes Parceiras</h2>
-            <p className="mt-2 leading-relaxed">
-              A {siteConfig.name} mantém contratos de vinculação com as seguintes entidades mutuantes,
-              atuando sob nome e responsabilidade dos mutuantes com quem mantém vínculo:
-            </p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 leading-relaxed">
-              {siteConfig.partners.map((partner) => (
-                <li key={partner.name}>{partner.name}</li>
-              ))}
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-navy-950">Serviços Autorizados</h2>
-            <p className="mt-2 leading-relaxed">A {siteConfig.name} está autorizada a prestar os seguintes serviços:</p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 leading-relaxed">
-              <li>Apresentação ou proposta de contratos de crédito a consumidores;</li>
-              <li>
-                Assistência a consumidores, mediante a realização de atos preparatórios ou de outros
-                trabalhos de gestão pré-contratual relativamente a contratos de crédito que não tenham
-                sido por si apresentados ou propostos;
-              </li>
-              <li>Celebração de contratos de crédito com consumidores em nome dos mutuantes;</li>
-              <li>Serviços de consultoria.</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-navy-950">Responsabilidade Civil</h2>
-            <p className="mt-2 leading-relaxed">
-              A entidade que garante a responsabilidade civil pela atividade de intermediação de crédito é a
-              Zurich Insurance Europe AG, Sucursal em Portugal, com a apólice nº 010032971 (Crédito
-              Hipotecário), válida de 12/06/2026 a 12/06/2027, e apólice nº 010033277 (Crédito ao Consumo),
-              válida de 16/06/2026 a 16/06/2027.
             </p>
           </section>
 
@@ -305,33 +288,6 @@ export default function IntermediarioDeCreditoPage() {
             <h2 className="text-xl font-semibold text-navy-950">Custo dos Serviços</h2>
             <p className="mt-2 leading-relaxed">
               Os serviços prestados, nos termos da legislação aplicável, são gratuitos para o consumidor.
-            </p>
-            <p className="mt-2 leading-relaxed">
-              Está vedada à {siteConfig.name} a receção e entrega de quaisquer valores relacionados com a
-              formação, a execução e o cumprimento antecipado dos contratos de crédito, nos termos do
-              artigo 46º do regime jurídico dos intermediários de crédito, aprovado pelo Decreto-Lei n.º
-              81-C/2017, de 7 de julho.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-navy-950">Supervisão</h2>
-            <p className="mt-2 leading-relaxed">
-              A atividade de intermediação de crédito desenvolvida pela {siteConfig.name} está sujeita à
-              supervisão do Banco de Portugal e à legislação aplicável, nomeadamente ao regime jurídico que
-              define os requisitos de acesso e de exercício da atividade de intermediário de crédito e da
-              prestação de serviços de consultoria relativamente a contratos de crédito estabelecido no
-              Decreto-Lei n.º 81-C/2017, de 7 de julho.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-navy-950">Comissões e Incentivos</h2>
-            <p className="mt-2 leading-relaxed">
-              A informação sobre os montantes recebidos pela {siteConfig.name} pela prestação dos serviços
-              de intermediação de Crédito Habitação a título de comissões e outros incentivos será
-              prestada na ficha de informação normalizada europeia (FINE) prevista na legislação aplicável
-              àquele tipo de contratos de crédito.
             </p>
           </section>
 
@@ -399,32 +355,9 @@ export default function IntermediarioDeCreditoPage() {
               jurisdição exclusiva dos tribunais Portugueses.
             </p>
             <p className="mt-2 leading-relaxed">
-              A {siteConfig.name} aderiu aos seguintes meios de resolução alternativa de litígios:
+              Os meios de resolução alternativa de litígios a que a {siteConfig.name} aderiu estão indicados
+              no modelo oficial acima.
             </p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 leading-relaxed">
-              <li>
-                Centro Nacional de Informação e Arbitragem de Conflitos de Consumo - CNIACC:{" "}
-                <a
-                  href="https://www.cniacc.pt/pt/pedido-adesao-plena-de-empresas-ao-cniacc"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-gold-600 hover:underline"
-                >
-                  www.cniacc.pt
-                </a>
-              </li>
-              <li>
-                Centro de Arbitragem de Conflitos de Consumo de Lisboa – CACCL:{" "}
-                <a
-                  href="https://www.centroarbitragemlisboa.pt/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-gold-600 hover:underline"
-                >
-                  www.centroarbitragemlisboa.pt
-                </a>
-              </li>
-            </ul>
             <p className="mt-2 leading-relaxed">
               Se os serviços forem concluídos através dos Websites, informa-se, de acordo com o
               Regulamento n.º 524/2013 do Parlamento Europeu e do Conselho de 21 de maio de 2013, que tem a

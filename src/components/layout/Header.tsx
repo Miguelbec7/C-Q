@@ -25,7 +25,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-navy-100/70 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link href="/" className="flex flex-shrink-0 items-center gap-2.5">
           <Image
             src="/images/logo-mark.png"
             alt=""
@@ -36,7 +36,7 @@ export function Header() {
           />
           <span className="flex flex-col leading-tight">
             <span className="whitespace-nowrap font-display text-[13px] font-bold text-navy-950 sm:text-lg">
-              C&amp;Q Finanças <span className="hidden sm:inline">&amp; Soluções</span>
+              Finanças <span className="hidden sm:inline">&amp; Soluções</span>
             </span>
             <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.14em] text-gold-700">
               Intermediários de Crédito
@@ -44,7 +44,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:ml-6 lg:flex">
+        <nav className="hidden items-center gap-1 lg:ml-10 lg:flex xl:ml-14">
           {navLinks.map((link) => (
             <Link
               key={link.href}
