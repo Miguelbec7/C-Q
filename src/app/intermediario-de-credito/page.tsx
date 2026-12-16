@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
   path: "/intermediario-de-credito",
 });
 
-const PDF_PATH = "/documentos/informacao-previa-intermediario-credito.pdf";
+const CONSUMIDORES_PDF_PATH = "/documentos/informacao-consumidores-intermediario-credito.pdf";
 
 const informacaoPreviaFields = [
   { number: 1, label: "Nome / firma ou denominação", value: `${siteConfig.name}, Lda` },
@@ -64,12 +64,7 @@ const informacaoPreviaFields = [
   {
     number: 11,
     label: "Entidade que garante a responsabilidade civil",
-    value: (
-      <>
-        <p>Crédito Hipotecário: Zurich — Companhia de Seguros Vida, S.A.</p>
-        <p>Crédito ao Consumo: Zurich — Companhia de Seguros Vida, S.A.</p>
-      </>
-    ),
+    value: "Zurich Insurance Europe AG, Sucursal em Portugal",
   },
   {
     number: 12,
@@ -120,24 +115,101 @@ const informacaoPreviaFields = [
   },
 ];
 
+const informacaoConsumidoresFields = [
+  { number: 1, label: "Nome / firma ou denominação", value: `${siteConfig.name}, Lda` },
+  {
+    number: 2,
+    label: "Domicílio profissional / sede social",
+    value: `${siteConfig.contact.address.street}, ${siteConfig.contact.address.postalCode}, ${siteConfig.contact.address.city}`,
+  },
+  { number: 3, label: "Número de registo junto do Banco de Portugal", value: siteConfig.banking.bdpRegistration },
+  { number: 4, label: "Contacto telefónico", value: siteConfig.contact.phone },
+  { number: 5, label: "Endereço de correio eletrónico", value: siteConfig.contact.email },
+  { number: 6, label: "Categoria de intermediário de crédito", value: "Vinculado" },
+  {
+    number: 7,
+    label: "Mutuantes ou grupo de mutuantes com quem mantém contrato de vinculação",
+    value: (
+      <ul className="list-disc space-y-1 pl-4">
+        {siteConfig.partners.map((partner) => (
+          <li key={partner.name}>{partner.name}</li>
+        ))}
+      </ul>
+    ),
+    span: true,
+  },
+  { number: 8, label: "Regime de exclusividade", value: "Não" },
+  {
+    number: 9,
+    label: "Serviços de intermediação de crédito",
+    value: (
+      <ul className="list-disc space-y-1 pl-4">
+        <li>Apresentação ou proposta de contratos de crédito a consumidores.</li>
+        <li>
+          Assistência a consumidores, mediante a realização de atos preparatórios ou de outros trabalhos de
+          gestão pré-contratual relativamente a contratos de crédito que não tenham sido por si apresentados
+          ou propostos.
+        </li>
+        <li>Celebração de contratos de crédito com consumidores em nome dos mutuantes.</li>
+      </ul>
+    ),
+    span: true,
+  },
+  { number: 10, label: "Serviços de consultoria", value: "Sim" },
+  {
+    number: 11,
+    label: "Entidade que garante a responsabilidade civil",
+    value: "Zurich Insurance Europe AG, Sucursal em Portugal",
+  },
+  {
+    number: 12,
+    label: "Número dos contratos de seguro",
+    value: (
+      <>
+        <p>010033277</p>
+        <p>010032971</p>
+      </>
+    ),
+  },
+  {
+    number: 13,
+    label: "Período de validade dos contratos de seguro",
+    value: (
+      <>
+        <p>De 16-06-2026 a 16-06-2027</p>
+        <p>De 12-06-2026 a 12-06-2027</p>
+      </>
+    ),
+    span: true,
+  },
+];
+
 export default function IntermediarioDeCreditoPage() {
   return (
     <div className="bg-white">
       <Breadcrumbs items={[{ label: "Intermediário de Crédito", href: "/intermediario-de-credito" }]} />
       <Container className="max-w-3xl py-14 sm:py-20">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <h1 className="text-3xl font-bold text-navy-950">Intermediário de Crédito</h1>
-          <Button href={PDF_PATH} external variant="outline" size="sm">
-            <Download className="h-4 w-4" />
-            Descarregar documento (PDF)
-          </Button>
-        </div>
+        <h1 className="text-3xl font-bold text-navy-950">Intermediário de Crédito</h1>
 
         <div className="mt-8">
           <InformacaoPreviaOficial
+            title="Informação Prévia à Prestação de Serviços de Intermediário de Crédito"
             fields={informacaoPreviaFields}
             commissionTable={siteConfig.partners.map((p) => ({ lender: p.name }))}
           />
+        </div>
+
+        <div className="mt-6">
+          <InformacaoPreviaOficial
+            title="Informação aos Consumidores Relativa à Atividade de Intermediário de Crédito"
+            fields={informacaoConsumidoresFields}
+          />
+          <div className="mt-4">
+            <Button href={CONSUMIDORES_PDF_PATH} external variant="outline" size="sm">
+              <Download className="h-4 w-4" />
+              Descarregar documento oficial do Banco de Portugal (PDF)
+            </Button>
+          </div>
         </div>
 
         <div className="prose prose-navy mt-10 max-w-none space-y-6 text-navy-600">
@@ -223,9 +295,9 @@ export default function IntermediarioDeCreditoPage() {
             <h2 className="text-xl font-semibold text-navy-950">Responsabilidade Civil</h2>
             <p className="mt-2 leading-relaxed">
               A entidade que garante a responsabilidade civil pela atividade de intermediação de crédito é a
-              Zurich — Companhia de Seguros Vida, S.A., com a apólice nº 010032971 (Crédito Hipotecário),
-              válida de 12/06/2026 a 12/06/2027, e apólice nº 010033277 (Crédito ao Consumo), válida de
-              16/06/2026 a 16/06/2027.
+              Zurich Insurance Europe AG, Sucursal em Portugal, com a apólice nº 010032971 (Crédito
+              Hipotecário), válida de 12/06/2026 a 12/06/2027, e apólice nº 010033277 (Crédito ao Consumo),
+              válida de 16/06/2026 a 16/06/2027.
             </p>
           </section>
 
